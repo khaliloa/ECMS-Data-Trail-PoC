@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECMS: Data Trail — Office Chronicles</title>
+</head>
+
+<body>
+  <div id="app">
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="start-screen" class="screen">
+      <div class="brand-pill">ECMS: DATA ETHICS</div>
+      <h1 class="start-title">DATA TRAIL</h1>
+      <p class="start-tagline">
+        "Your everyday office comes with unexpected data dilemmas. Ready to make the right call?"
+      </p>
+
+      <div class="start-stage">
+        <svg class="office-preview-bg" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="800" height="260" fill="#F1F6FA" />
+          <rect x="40" y="34" width="170" height="90" rx="12" fill="#E2ECF5" />
+          <rect x="240" y="28" width="320" height="105" rx="14" fill="#E6EEF7" />
+          <rect x="590" y="34" width="170" height="90" rx="12" fill="#E2ECF5" />
+          <rect x="0" y="185" width="800" height="75" fill="#DCE7F2" />
+        </svg>
+        <div class="cast-row" id="start-cast-row"></div>
+      </div>
+
+      <button id="btn-start-game" class="btn-primary">
+        <span>START GAME</span>
+        <span aria-hidden="true">▶</span>
+      </button>
+
+      <div class="start-footer-pills">
+        <span class="mini-pill">5 Workplace Missions</span>
+        <span class="mini-pill">Hybrid 2D + 2.5D Camera</span>
+        <span class="mini-pill">Mouse-Friendly • No Quizzes</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen hidden">
+      <header id="hud">
+        <div class="hud-left">
+          <div class="hud-top-row">
+            <span class="mission-chip" id="hud-mission-num">MISSION 01 / 05</span>
+            <span class="progress-chip" id="hud-progress-text">0 / 5 Completed</span>
+            <span class="timer-chip" id="hud-timer" title="Elapsed Time">⏱ 00:00</span>
+          </div>
+          <h2 class="objective-title" id="hud-mission-title">The Uninvited Access</h2>
+          <div class="objective-bar">
+            <span class="pulse-dot"></span>
+            <span id="hud-objective-text">Click your glowing Laptop to check an incoming Teams message.</span>
+          </div>
+        </div>
+
+        <nav class="hud-nav-wrap" aria-label="Mission Progress">
+          <div class="hud-badges" id="hud-badges"></div>
+        </nav>
+
+        <div class="hud-controls">
+          <button id="btn-help" class="icon-btn" title="Visual Controls Guide" aria-label="Controls Guide">?</button>
+          <button id="btn-sound" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="office-canvas" width="1000" height="620"></canvas>
+          <div id="notification-anchor" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <footer class="stage-footer">
+        <div>
+          <strong>Click</strong> any floor area to walk or click a glowing object/colleague to zoom in
+          &nbsp;•&nbsp; Optional keys: <span class="key-cap">W</span> <span class="key-cap">A</span> <span
+            class="key-cap">S</span> <span class="key-cap">D</span> or
+          <span class="key-cap">◀</span> <span class="key-cap">▲</span> <span class="key-cap">▼</span> <span
+            class="key-cap">▶</span>
+        </div>
+        <div>
+          <span class="key-cap">Space</span> Interact / Continue
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 3. FINAL COMPLETION SCREEN ==================== -->
+    <section id="final-screen" class="screen hidden">
+      <div class="brand-pill" style="background: var(--lime-soft); color: #3F6212; border-color: var(--lime);">
+        ALL 5 MISSIONS COMPLETED
+      </div>
+      <h1 class="start-title final-title">DATA TRAIL</h1>
+      <p class="start-tagline final-tagline">
+        "Well done! You've navigated everyday workplace situations and helped keep ECMS information safe. Remember:
+        responsible data handling starts with every one of us."
+      </p>
+
+      <div class="badge-medallion final-medallion"
+        style="background: linear-gradient(135deg, var(--yellow), #F59E0B);">
+        🏆
+      </div>
+      <div class="final-champion-label">ECMS Data Ethics Champion</div>
+
+      <div class="final-badges-grid" id="final-badges-grid"></div>
+
+      <div class="start-stage final-cast-stage">
+        <div class="cast-row" id="final-cast-row"></div>
+      </div>
+
+      <button id="btn-restart-game" class="btn-primary">
+        <span>PLAY AGAIN</span>
+        <span aria-hidden="true">↻</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- ==================== 2.5D CLOSE-UP & MODAL CONTAINER ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-tag" id="modal-tag">OFFICE</span>
+          <h2 id="modal-title">Title</h2>
+        </div>
+        <button id="modal-close" class="close-btn" aria-label="Return to Office Map">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
